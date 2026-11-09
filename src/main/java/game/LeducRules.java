@@ -13,8 +13,8 @@ import objects.Player;
 public class LeducRules implements Rules {
 
     //raise size is fixed per round: smaller preflop, bigger postflop
-    private static final int RAISE_AMOUNT_PRETURN = 2;
-    private static final int RAISE_AMOUNT_POSTTURN = 4;
+    private static final int RAISE_MULTIPLIER_PRETURN = 2;
+    private static final int RAISE_MULTIPLIER_POSTTURN = 4;
 
     @Override
     public List<Action> getLegalActions(GameState state) {
@@ -121,10 +121,11 @@ public class LeducRules implements Rules {
         return hole.getRank().getValue();
     }
 
-    private int getRaiseAmount(GameState state) {
-        return state.getRound() == GameState.Round.PRETURN
-                ? RAISE_AMOUNT_PRETURN
-                : RAISE_AMOUNT_POSTTURN;
+    private int getRaiseAmount(GameState state){      
+    if (state.getRound() == GameState.Round.PRETURN) {
+            return RAISE_MULTIPLIER_PRETURN * state.getAnte();
+        }
+        return RAISE_MULTIPLIER_POSTTURN * state.getAnte();
     }
 
     private int highestActiveBet(GameState state) {
@@ -148,14 +149,16 @@ public class LeducRules implements Rules {
     }
 
     private boolean allActiveBetsEqual(GameState state) {
-        int reference = -1;
+        int highest = highestActiveBet(state);
         for (Player p : state.getPlayers()) {
             if (p.isFolded()) {
                 continue;
             }
-            if (reference == -1) {
-                reference = p.getCurrentBet();
-            } else if (p.getCurrentBet() != reference) {
+            // a player who is all-in cannot add more chips, so they must not keep the round open forever
+            if (p.getChips() == 0) {
+                continue;
+            }
+            if (p.getCurrentBet() != highest) {
                 return false;
             }
         }
