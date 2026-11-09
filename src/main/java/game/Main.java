@@ -9,7 +9,7 @@ import objects.Player;
 
 public class Main {
 
-    private static final int[] ANTE_LEVELS = {1, 2, 3, 5, 10};
+    private static final int[] ANTE_LEVELS = {1, 2, 3, 5, 10, 20};
     
     public static void main(String[] args) {
 
@@ -27,7 +27,7 @@ public class Main {
         PlayerAgent[] agents = new PlayerAgent[numPlayers];
         for (int i=0; i < numPlayers; i++) {
             players.add(new Player(names[i], 20));
-            agents[i] = new RandomAgent();
+            agents[i] = askAgent(in, names[i]);
         }
 
         GameState state = new GameState(players, numRanks, numSuits);
