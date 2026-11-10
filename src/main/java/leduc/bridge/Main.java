@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
  *
  * To play the game normally, run {@link leduc.Launcher} instead.
  *
- * stdout is the protocol, so System.out (used by the GameFlow for its log) is sent to
+ * stdout is the protocol, so System.out (used by the team's GameFlow for its log) is sent to
  * System.err here; the log then shows up in Godot's Output panel as "[java] ...".
  */
 public class Main {
