@@ -43,6 +43,19 @@ public class Main {
         }
     }
 
+    // FIX (branch alex): this method was lost in the merge 2871e89 (Alysha -> Bekir), but main() still calls it,
+    // so the project did not compile. Restored from Maria's commit 749bff0.
+    private static PlayerAgent askAgent(Scanner in, String playerName) {
+        while (true) {
+            System.out.print("Who controls " + playerName + "? (human, greedy or random): ");
+            String s = in.nextLine().trim().toLowerCase();
+            if (s.equals("human") || s.equals("h")) return new HumanAgent(in);
+            if (s.equals("greedy") || s.equals("g")) return new GreedyAgent();
+            if (s.equals("random") || s.equals("r")) return new RandomAgent();
+            System.out.println("Please answer human, greedy or random");
+        }
+    }
+
     // CHANGED (GUI merge): no longer used (ranks/suits are now asked with askIntBetween), kept for later
     private static boolean yesOrNo(Scanner in, String prompt) {
         while (true) {
